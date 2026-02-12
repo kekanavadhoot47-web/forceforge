@@ -1,0 +1,52 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ForceForge — Login</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="page-body">
+  <main class="center-card">
+    <h1>ForceForge</h1>
+    <p>Login or sign up to continue</p>
+
+    <input id="email" type="email" placeholder="Email" />
+    <input id="password" type="password" placeholder="Password" />
+
+    <div class="row">
+      <button id="loginBtn">Login</button>
+      <button id="signupBtn">Sign up</button>
+    </div>
+
+    <div style="margin-top:12px">
+      <small>After login you'll be redirected to the dashboard.</small>
+    </div>
+  </main>
+
+  <script type="module">
+    import { supabase } from "./supabase.js";
+
+    document.getElementById("loginBtn").addEventListener("click", async () => {
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      if (!email || !password) return alert("Enter email & password");
+
+      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) return alert("Login error: " + error.message);
+      window.location.href = "dashboard.html";
+    });
+
+    document.getElementById("signupBtn").addEventListener("click", async () => {
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      if (!email || !password) return alert("Enter email & password");
+
+      const { error } = await supabase.auth.signUp({ email, password });
+      if (error) return alert("Signup error: " + error.message);
+      alert("Signed up. Check your email to confirm (if required). Then login.");
+    });
+  </script>
+</body>
+</html>

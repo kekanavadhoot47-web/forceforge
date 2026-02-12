@@ -1,0 +1,85 @@
+/* style.css - minimal dark theme styles */
+
+:root {
+  --bg: #0f1724;
+  --card: #111827;
+  --muted: #94a3b8;
+  --accent: #6366f1;
+  --white: #e6eef8;
+}
+
+* { box-sizing: border-box; font-family: Inter, system-ui, Arial; }
+body.page-body {
+  margin: 0;
+  background: linear-gradient(180deg,#071026 0%,#0b1220 100%);
+  color: var(--white);
+  min-height: 100vh;
+}
+
+/* Topbar */
+.topbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 20px;
+  background: rgba(255,255,255,0.02);
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+.brand { font-weight:700; font-size:1.1rem; color:var(--accent); }
+.top-actions button { margin-left:8px; padding:8px 12px; border-radius:8px; border:none; background:var(--accent); color:white; cursor:pointer; }
+
+/* Layout */
+.layout {
+  display:grid;
+  grid-template-columns: 360px 1fr;
+  gap:20px;
+  padding:20px;
+}
+.left-col { padding:0 8px; }
+.right-col { padding:0 8px; }
+
+/* Cards */
+.card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.015));
+  border-radius:12px;
+  padding:16px;
+  margin-bottom:16px;
+  box-shadow: 0 6px 20px rgba(2,6,23,0.6);
+}
+
+.add-row { display:flex; gap:8px; align-items:center; }
+.add-row input { flex:1; padding:8px; border-radius:8px; border:1px solid rgba(255,255,255,0.04); background:transparent; color:var(--white); }
+.add-row button { padding:8px 10px; background:var(--accent); border:none; color:white; border-radius:8px; cursor:pointer; }
+
+/* Subjects list */
+.subjects-list { display:flex; flex-direction:column; gap:8px; margin-top:12px; }
+.subject-card-row { display:flex; justify-content:space-between; align-items:center; padding:8px; border-radius:8px; background: rgba(255,255,255,0.01); }
+.subject-name { font-weight:600; }
+.subject-actions button { margin-left:6px; padding:6px 8px; border-radius:8px; border:none; background:#1f2937; color:white; cursor:pointer; }
+
+/* Chapters */
+.chapter-row { display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom: 1px dashed rgba(255,255,255,0.02); }
+.chapter-left { display:flex; align-items:center; gap:8px; }
+
+/* Pomodoro and score */
+.timer { font-size:34px; font-weight:700; text-align:center; }
+.pom-controls button { margin-right:8px; padding:6px 8px; border-radius:8px; border:none; background:var(--accent); color:white; cursor:pointer; }
+.score-row { display:flex; align-items:center; gap:12px; }
+.big-score { font-size:36px; font-weight:800; color:var(--accent); }
+.score-meta { font-size:12px; color:var(--muted); }
+
+/* Timetable rows */
+.timetable .chapter-row { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.02); }
+.muted { color:var(--muted); }
+
+/* Center card (used by index) */
+.center-card { max-width:420px; margin:80px auto; padding:24px; border-radius:12px; background:var(--card); text-align:center; }
+.row { display:flex; gap:10px; justify-content:center; margin-top:10px; }
+input, button { font-size:14px; }
+button { cursor:pointer; }
+
+/* Responsive */
+@media (max-width:900px){
+  .layout { grid-template-columns: 1fr; padding:12px; }
+  .left-col, .right-col { padding:0; }
+}

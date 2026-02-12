@@ -1,0 +1,71 @@
+<!-- dashboard.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ForceForge — Dashboard</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="page-body">
+  <header class="topbar">
+    <div class="brand">ForceForge</div>
+    <div class="top-actions">
+      <button id="generatePlanBtn">Generate Plan</button>
+      <button id="logoutBtn">Logout</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="left-col">
+      <div class="card">
+        <h3>Daily Focus Score</h3>
+        <div class="score-row">
+          <div id="focusScore" class="big-score">0</div>
+          <div class="score-meta">
+            <div>Target <span id="dailyTarget">100</span></div>
+            <div>Streak: <span id="streak">0</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Pomodoro</h3>
+        <div id="pomodoroCard" class="pomodoro">
+          <div id="timerDisplay" class="timer">25:00</div>
+          <div class="pom-controls">
+            <button id="startPom">Start</button>
+            <button id="pausePom">Pause</button>
+            <button id="resetPom">Reset</button>
+          </div>
+          <div>Session: <span id="sessionCount">0</span></div>
+          <div id="pomMessage" class="muted small"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Today's Plan</h3>
+        <div id="timetableContainer" class="timetable"></div>
+      </div>
+    </section>
+
+    <section class="right-col">
+      <div class="card">
+        <h3>Subjects</h3>
+        <div class="add-row">
+          <input id="subjectInput" placeholder="Enter subject name" />
+          <button onclick="addSubject()">Add Subject</button>
+        </div>
+        <div id="subjectsContainer" class="subjects-list"></div>
+      </div>
+
+      <div class="card">
+        <h3>Chapters</h3>
+        <div id="chaptersArea"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./dashboard.js"></script>
+</body>
+</html>
