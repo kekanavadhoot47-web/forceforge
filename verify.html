@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Verify Payment</title>
+</head>
+<body style="text-align:center; font-family:Arial;">
+
+<h2>Payment Verification</h2>
+
+<p>After paying ₹199, enter your email below.</p>
+
+<input type="email" id="email" placeholder="Enter your signup email" required>
+<br><br>
+
+<button onclick="submitRequest()" style="padding:8px 15px;">
+Submit for Verification
+</button>
+
+<p id="message"></p>
+
+<script>
+function submitRequest() {
+  const email = document.getElementById("email").value;
+
+  if (!email) {
+    alert("Please enter your email.");
+    return;
+  }
+
+  document.getElementById("message").innerText =
+    "We will verify your payment within 1 hour and activate your account.";
+}
+</script>
+
+</body>
+</html>
